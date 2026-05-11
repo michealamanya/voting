@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel | Circle Spin</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="admin">
+    <div class="page-orb orb-one" aria-hidden="true"></div>
+    <div class="page-orb orb-three" aria-hidden="true"></div>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Admin Panel</p>
+          <h1>Circle Spin Control Room</h1>
+          <p class="hero-copy compact">
+            Manage the cycle, distribute access codes, watch secure spins land in real time, and keep a clean record for members who cannot meet physically.
+          </p>
+          <p id="adminRoleText" class="muted hidden"></p>
+        </div>
+        <div class="topbar-actions">
+          <a class="button secondary small" href="./member.html">Member View</a>
+          <button id="adminSignOutBtn" class="button ghost small hidden">Sign Out</button>
+        </div>
+      </header>
+
+      <section id="adminAuthCard" class="panel narrow">
+        <div class="panel-kicker">
+          <span class="kicker-dot"></span>
+          <span>Protected admin access</span>
+        </div>
+        <h2>Admin Sign In</h2>
+        <p class="muted">
+          Use Firebase Authentication email and password for admin access.
+        </p>
+        <form id="adminLoginForm" class="stack">
+          <label>
+            <span>Email</span>
+            <input id="adminEmail" type="email" required placeholder="admin@example.com" />
+          </label>
+          <label>
+            <span>Password</span>
+            <input id="adminPassword" type="password" required placeholder="Enter password" />
+          </label>
+          <button class="button primary" type="submit">Sign In</button>
+        </form>
+      </section>
+
+      <section id="adminApp" class="hidden stack-lg">
+        <section class="admin-overview">
+          <article class="panel overview-card">
+            <div class="panel-kicker">
+              <span class="kicker-dot"></span>
+              <span>Cycle command center</span>
+            </div>
+            <h2 id="overviewCycleName">Current Cycle</h2>
+            <p id="overviewCycleMeta" class="muted">
+              Keep the maximum number equal to or above the number of active entries.
+            </p>
+            <div class="overview-badges">
+              <span id="overviewSpinBadge" class="status-badge">Spin Closed</span>
+              <span id="overviewCurrencyBadge" class="status-badge subtle">UGX</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="stats-grid">
+          <article class="stat-card">
+            <span>Total Active Entries</span>
+            <strong id="statTotalEntries">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Spins Completed</span>
+            <strong id="statSpunEntries">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Spin Status</span>
+            <strong id="statSpinStatus">Closed</strong>
+          </article>
+          <article class="stat-card">
+            <span>Maximum Numbers</span>
+            <strong id="statMaxNumbers">0</strong>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Cycle Settings</h2>
+              <p class="muted">These values control the current savings round.</p>
+            </div>
+          </div>
+          <form id="settingsForm" class="form-grid">
+            <label>
+              <span>Cycle Name</span>
+              <input id="cycleName" type="text" placeholder="Old School Savings Circle - June 2026" />
+            </label>
+            <label>
+              <span>Monthly Contribution</span>
+              <input id="monthlyContribution" type="number" min="0" placeholder="10000" />
+            </label>
+            <label>
+              <span>Currency</span>
+              <input id="currency" type="text" placeholder="UGX" />
+            </label>
+            <label>
+              <span>Max Number</span>
+              <input id="maxNumber" type="number" min="1" placeholder="13" />
+            </label>
+            <label>
+              <span>Spin Status</span>
+              <select id="spinStatus">
+                <option value="closed">Closed</option>
+                <option value="open">Open</option>
+              </select>
+            </label>
+            <label>
+              <span>Receiving Order</span>
+              <select id="resultsVisibility">
+                <option value="visible">Members Can View</option>
+                <option value="hidden">Admin Only</option>
+              </select>
+            </label>
+            <div class="form-actions span-2">
+              <button class="button primary" type="submit">Save Settings</button>
+            </div>
+          </form>
+          <p class="helper-text">
+            Set the highest number the wheel can assign. Keep it equal to or above the
+            number of active entries in the cycle.
+          </p>
+        </section>
+
+        <section id="entryManagementPanel" class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Add Participant Entry</h2>
+              <p class="muted">
+                Add one row per contribution slot. Duplicate names are allowed.
+              </p>
+            </div>
+          </div>
+          <form id="entryForm" class="form-grid">
+            <label>
+              <span>Member Name</span>
+              <input id="memberName" type="text" required placeholder="Amanya Micheal" />
+            </label>
+            <label>
+              <span>Slot Label</span>
+              <input id="slotLabel" type="text" placeholder="Slot 1 / Extra Slot" />
+            </label>
+            <label>
+              <span>Phone</span>
+              <input id="memberPhone" type="text" placeholder="Optional" />
+            </label>
+            <label>
+              <span>Code Prefix</span>
+              <input id="codePrefix" type="text" maxlength="4" placeholder="MCH" />
+            </label>
+            <div class="form-actions span-2">
+              <button class="button primary" type="submit">Generate Code & Save Entry</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="adminAccessPanel" class="panel hidden">
+          <div class="panel-header">
+            <div>
+              <h2>Admin Access</h2>
+              <p class="muted">
+                Add viewer admins after creating their email/password account in Firebase Authentication.
+              </p>
+            </div>
+          </div>
+          <form id="adminAccessForm" class="form-grid">
+            <label>
+              <span>Admin Name</span>
+              <input id="adminAccessName" type="text" placeholder="Viewer Admin" />
+            </label>
+            <label>
+              <span>Admin Email</span>
+              <input id="adminAccessEmail" type="email" placeholder="viewer@example.com" />
+            </label>
+            <label>
+              <span>Firebase UID</span>
+              <input id="adminAccessUid" type="text" placeholder="Paste UID from Firebase Auth" />
+            </label>
+            <label>
+              <span>Role</span>
+              <select id="adminAccessRole">
+                <option value="viewer">Viewer</option>
+              </select>
+            </label>
+            <div class="form-actions span-2">
+              <button class="button primary" type="submit">Save Admin Access</button>
+            </div>
+          </form>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Permissions</th>
+                  <th>UID</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminAccessTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Entries</h2>
+              <p class="muted">
+                Codes are the login IDs members will use to access the member app.
+              </p>
+            </div>
+            <div class="topbar-actions">
+              <button id="exportCsvBtn" class="button secondary small" type="button">
+                Export CSV
+              </button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Member</th>
+                  <th>Slot</th>
+                  <th>Phone</th>
+                  <th>Login Code</th>
+                  <th>Spin</th>
+                  <th>Picked Number</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="entriesTableBody"></tbody>
+            </table>
+          </div>
+          <div id="entriesCardList" class="responsive-card-list"></div>
+        </section>
+
+        <section id="auditLogsPanel" class="panel hidden">
+          <div class="panel-header">
+            <div>
+              <h2>Audit Logs</h2>
+              <p class="muted">
+                Only the super admin can view activity history for settings and entry actions.
+              </p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Action</th>
+                  <th>Actor</th>
+                  <th>Target</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="auditLogsTableBody"></tbody>
+            </table>
+          </div>
+          <div id="auditLogsCardList" class="responsive-card-list"></div>
+        </section>
+
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-shell">
+        <div>
+          <strong>Circle Spin System</strong>
+          <p class="muted">Copyright © 2026 Amanya Micheal. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <dialog id="entryDialog" class="dialog-card">
+      <form id="entryEditForm" class="stack">
+        <div class="panel-header">
+          <div>
+            <h2>Edit Entry</h2>
+            <p class="muted">Update member details for this contribution slot.</p>
+          </div>
+        </div>
+        <label>
+          <span>Member Name</span>
+          <input id="editMemberName" type="text" required />
+        </label>
+        <label>
+          <span>Slot Label</span>
+          <input id="editSlotLabel" type="text" />
+        </label>
+        <label>
+          <span>Phone</span>
+          <input id="editPhone" type="text" />
+        </label>
+        <div class="form-actions">
+          <button class="button primary" type="submit">Save Changes</button>
+          <button id="cancelEditBtn" class="button secondary" type="button">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="./scripts/admin.js"></script>
+  </body>
+</html>

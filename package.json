@@ -1,0 +1,12 @@
+{
+  "name": "evoting",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "serve": "firebase.cmd emulators:start --only hosting,firestore,auth,functions",
+    "deploy": "firebase.cmd deploy",
+    "deploy:hosting": "firebase.cmd deploy --only hosting",
+    "deploy:firestore": "firebase.cmd deploy --only firestore",
+    "deploy:functions": "firebase.cmd deploy --only functions"
+  }
+}

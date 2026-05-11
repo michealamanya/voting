@@ -1,0 +1,88 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isBootstrapSuperAdmin() {
+      return request.auth != null && request.auth.token.email == "amanyamicheal770@gmail.com";
+    }
+
+    function hasAdminRecord() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/adminUsers/$(request.auth.uid));
+    }
+
+    function adminRecord() {
+      return get(/databases/$(database)/documents/adminUsers/$(request.auth.uid));
+    }
+
+    function isSuperAdmin() {
+      return isBootstrapSuperAdmin()
+        || (
+          hasAdminRecord()
+          && adminRecord().data.role == "super_admin"
+        );
+    }
+
+    function isViewerAdmin() {
+      return hasAdminRecord() && adminRecord().data.role == "viewer";
+    }
+
+    function isAnyAdmin() {
+      return isSuperAdmin() || isViewerAdmin();
+    }
+
+    function canManageEntries() {
+      return isSuperAdmin()
+        || (
+          hasAdminRecord()
+          && adminRecord().data.permissions.manageEntries == true
+        );
+    }
+
+    function canManageSettings() {
+      return isSuperAdmin()
+        || (
+          hasAdminRecord()
+          && adminRecord().data.permissions.manageSettings == true
+        );
+    }
+
+    function canPublicViewResults() {
+      return get(/databases/$(database)/documents/settings/currentCycle).data.resultsVisibility == "visible";
+    }
+
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if canManageSettings();
+    }
+
+    match /entries/{entryCode} {
+      allow get: if true;
+      allow list: if isAnyAdmin();
+
+      allow create: if canManageEntries();
+      allow update: if isSuperAdmin();
+      allow delete: if isSuperAdmin();
+    }
+
+    match /numbers/{numberId} {
+      allow read, write: if isSuperAdmin();
+    }
+
+    match /publicResults/{resultId} {
+      allow read: if canPublicViewResults() || isAnyAdmin();
+      allow write: if isSuperAdmin();
+    }
+
+    match /adminUsers/{userId} {
+      allow get: if request.auth != null
+        && (request.auth.uid == userId || isSuperAdmin());
+      allow list: if isSuperAdmin();
+      allow create, update, delete: if isSuperAdmin();
+    }
+
+    match /auditLogs/{logId} {
+      allow read: if isSuperAdmin();
+      allow write: if isSuperAdmin();
+    }
+  }
+}

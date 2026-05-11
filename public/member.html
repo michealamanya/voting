@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STOVOC OB's Member App | Circle Spin</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="member">
+    <div class="page-orb orb-one" aria-hidden="true"></div>
+    <div class="page-orb orb-two" aria-hidden="true"></div>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Member Access</p>
+          <h1>Secure Draw Experience</h1>
+          <p class="hero-copy compact">
+            Log in with your private code, watch the wheel come alive, and receive a locked savings position from the backend.
+          </p>
+        </div>
+        <div class="topbar-actions">
+          <a class="button secondary small" href="./admin.html">Admin Panel</a>
+        </div>
+      </header>
+
+      <section id="memberLoginCard" class="feature-grid">
+        <article class="panel narrow entry-panel">
+          <div class="panel-kicker">
+            <span class="kicker-dot"></span>
+            <span>Private member login</span>
+          </div>
+          <h2>Enter Your Login Code</h2>
+          <p class="muted">
+            Use the code shared by the admin. One code equals one contribution slot.
+          </p>
+          <form id="memberCodeForm" class="stack">
+            <label>
+              <span>Login Code</span>
+              <input id="memberCode" type="text" required placeholder="MCH-8392" />
+            </label>
+            <button class="button primary" type="submit">Continue</button>
+          </form>
+          <div class="info-strip">
+            <span>Private code access</span>
+            <span>One spin only</span>
+            <span>Instant saving</span>
+          </div>
+        </article>
+
+        <article class="panel showcase-panel">
+          <div class="panel-kicker">
+            <span class="kicker-dot"></span>
+            <span>How it works</span>
+          </div>
+          <h2>Designed for remote fairness</h2>
+          <div class="journey-list">
+            <div class="journey-step">
+              <strong>1</strong>
+              <div>
+                <h3>Log in with your code</h3>
+                <p>Your code points to your exact contribution slot.</p>
+              </div>
+            </div>
+            <div class="journey-step">
+              <strong>2</strong>
+              <div>
+                <h3>Spin when the cycle opens</h3>
+                <p>The wheel animates, but the number is assigned securely in Firebase.</p>
+              </div>
+            </div>
+            <div class="journey-step">
+              <strong>3</strong>
+              <div>
+                <h3>See the live order instantly</h3>
+                <p>Your position locks immediately and appears in the shared results board.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="memberApp" class="hidden stack-lg">
+        <section class="member-hero panel">
+          <div class="panel-header">
+            <div>
+              <h2 id="welcomeName">Welcome</h2>
+              <p id="welcomeMeta" class="muted"></p>
+            </div>
+          </div>
+          <div class="hero-grid">
+            <div class="result-pill">
+              <span>Your assigned number</span>
+              <strong id="memberPickedNumber">-</strong>
+            </div>
+            <div class="status-card">
+              <span>Spin status</span>
+              <strong id="memberSpinStatusLabel">Waiting</strong>
+              <p id="memberStatusMessage" class="muted">
+                Enter your code to see whether the draw is open.
+              </p>
+            </div>
+          </div>
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <span>Code</span>
+              <strong id="memberCodeBadge">-</strong>
+            </div>
+            <div class="mini-stat">
+              <span>Cycle max</span>
+              <strong id="memberMaxNumberBadge">-</strong>
+            </div>
+            <div class="mini-stat">
+              <span>Slot</span>
+              <strong id="memberSlotBadge">-</strong>
+            </div>
+          </div>
+          <div class="progress-strip">
+            <div class="progress-node is-active">
+              <span>1</span>
+              <strong>Code Verified</strong>
+            </div>
+            <div id="spinProgressNode" class="progress-node">
+              <span>2</span>
+              <strong>Waiting to Spin</strong>
+            </div>
+            <div id="resultProgressNode" class="progress-node">
+              <span>3</span>
+              <strong>Position Locked</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel spin-panel">
+          <div class="spin-panel-header">
+            <div>
+              <h2>Secure Spin</h2>
+              <p class="muted">
+                Your number is assigned by the backend and locked immediately after the draw.
+              </p>
+            </div>
+          </div>
+          <div class="wheel-stage">
+            <div class="wheel-frame">
+              <div class="wheel-glow"></div>
+              <div class="wheel-ring ring-one"></div>
+              <div class="wheel-ring ring-two"></div>
+              <div class="wheel-pointer"></div>
+              <div id="wheel" class="wheel">SPIN</div>
+            </div>
+          </div>
+          <div class="form-actions centered">
+            <button id="spinBtn" class="button primary large">Spin Now</button>
+          </div>
+          <p id="spinHint" class="helper-text">
+            When spin is open, you can spin only once and your number will be saved immediately.
+          </p>
+          <div class="spin-details-grid">
+            <article class="detail-card">
+              <span>Security</span>
+              <strong>Backend assigned</strong>
+              <p>The browser does not choose the final number.</p>
+            </article>
+            <article class="detail-card">
+              <span>Fairness</span>
+              <strong>Unique positions only</strong>
+              <p>Once a number is used, it is removed from the available pool.</p>
+            </article>
+            <article class="detail-card">
+              <span>Reliability</span>
+              <strong>Saved immediately</strong>
+              <p>Your assigned slot is stored the moment the draw completes.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="resultsPanel" class="panel results-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Receiving Order</h2>
+              <p id="resultsAccessNote" class="muted">Visible after members start spinning.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Number</th>
+                  <th>Member</th>
+                  <th>Slot</th>
+                </tr>
+              </thead>
+              <tbody id="resultsTableBody"></tbody>
+            </table>
+          </div>
+          <div id="resultsCardList" class="results-card-list"></div>
+        </section>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-shell">
+        <div>
+          <strong>Circle Spin System</strong>
+          <p class="muted">Copyright © 2026 Amanya Micheal. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./scripts/member.js"></script>
+  </body>
+</html>
